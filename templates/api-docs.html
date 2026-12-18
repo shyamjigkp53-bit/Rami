@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-astryx-theme="neutral">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<title>HARDIK GLORY · API Documentation</title>
+<link rel="stylesheet" href="/assets/astryx/fonts.css">
+<link rel="stylesheet" href="/assets/astryx/astryx.css">
+<link rel="stylesheet" href="/assets/astryx/theme.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%}
+body{
+  background:var(--color-background-body);
+  color:var(--color-text-primary);
+  font-family:var(--font-family-body);
+  font-size:14px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+code,pre,.mono{font-family:var(--font-family-code)}
+.ax-topbar{
+  position:sticky;top:0;z-index:30;min-height:56px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:8px 24px;
+  background:color-mix(in srgb,var(--color-background-body) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--color-border);
+}
+.ax-top-left{display:flex;align-items:center;gap:10px}
+.ax-logo{width:32px;height:32px;border-radius:var(--radius-element);overflow:hidden;border:1px solid var(--color-border-emphasized);background:var(--color-background-surface);flex:none}
+.ax-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.ax-brand-title{font-size:14px;font-weight:600;color:var(--color-text-primary)}
+.ax-brand-sub{font-size:11.5px;color:var(--color-text-secondary)}
+.ax-top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ax-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:32px;padding:0 12px;border-radius:var(--radius-inner);
+  border:1px solid var(--color-border);background:var(--color-background-card);
+  color:var(--color-text-primary);font-size:12.5px;font-weight:500;
+}
+.ax-btn:hover{border-color:var(--color-border-emphasized);background:var(--color-background-surface)}
+.ax-btn.primary{background:var(--color-text-primary);color:var(--color-background-body);border-color:transparent;font-weight:600}
+.ax-wrap{max-width:1120px;margin:0 auto;padding:22px 24px 56px;display:grid;gap:16px}
+.ax-card{
+  background:var(--color-background-surface);
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-container);
+  padding:18px;
+}
+.ax-key-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.ax-input{
+  flex:1;min-width:220px;height:36px;padding:0 12px;border-radius:var(--radius-inner);
+  border:1px solid var(--color-border);background:var(--color-background-card);
+  color:var(--color-text-primary);font-size:13px;outline:none;
+}
+.ax-input:focus{border-color:var(--color-border-emphasized)}
+.routes{display:grid;gap:12px}
+.route-card{
+  background:var(--color-background-surface);border:1px solid var(--color-border);
+  border-radius:var(--radius-container);padding:16px;display:grid;gap:10px;
+}
+.route-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.route-path{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.method{
+  display:inline-flex;align-items:center;justify-content:center;min-width:54px;height:24px;
+  padding:0 8px;border-radius:var(--radius-inner);font-size:11px;font-weight:700;
+  border:1px solid var(--color-border);background:var(--color-background-card);
+}
+.method.GET{color:var(--color-info);border-color:color-mix(in srgb,var(--color-info) 38%,transparent)}
+.method.POST{color:var(--color-text-success);border-color:var(--color-border-green)}
+.method.DELETE{color:var(--color-text-error);border-color:var(--color-border-red)}
+.path-txt{font-size:13.5px;font-weight:600;color:var(--color-text-primary)}
+.route-desc{font-size:13px;color:var(--color-text-secondary)}
+.route-meta{font-size:12px;color:var(--color-text-secondary)}
+.code-box{
+  position:relative;background:var(--color-syntax-background);border:1px solid var(--color-border);
+  border-radius:var(--radius-element);padding:12px 14px;overflow:auto;
+}
+.code-box pre{margin:0;font-size:12px;line-height:1.55;color:var(--color-text-primary);white-space:pre-wrap;word-break:break-word}
+.copy-btn{
+  height:26px;padding:0 10px;border-radius:var(--radius-inner);font-size:11.5px;
+  border:1px solid var(--color-border);background:var(--color-background-card);color:var(--color-text-secondary);
+}
+.copy-btn:hover{color:var(--color-text-primary);border-color:var(--color-border-emphasized)}
+@media(max-width:640px){.ax-topbar,.ax-wrap{padding-left:14px;padding-right:14px}}
+</style>
+</head>
+<body>
+<header class="ax-topbar">
+  <div class="ax-top-left">
+    <div class="ax-logo"><img src="/assets/hardik-avatar.jpg" alt="HARDIK GLORY" onerror="this.style.display='none'"></div>
+    <div>
+      <div class="ax-brand-title">HARDIK GLORY · API Reference</div>
+      <div class="ax-brand-sub">Authenticated endpoints with live cURL generator</div>
+    </div>
+  </div>
+  <div class="ax-top-actions">
+    <a class="ax-btn" href="/dashboard"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+    <a class="ax-btn" href="/index"><i class="fa-solid fa-terminal"></i> Live Console</a>
+    <button class="ax-btn" id="theme-toggle" type="button"><i class="fa-solid fa-circle-half-stroke"></i> Theme</button>
+  </div>
+</header>
+
+<main class="ax-wrap">
+  <section class="ax-card">
+    <div style="font-size:15px;font-weight:600">API Key Preview</div>
+    <div style="font-size:12.5px;color:var(--color-text-secondary);margin-top:2px">
+      Paste an API key created in the Dashboard API Keys tab to inject it into every cURL snippet below.
+    </div>
+    <div class="ax-key-bar">
+      <input class="ax-input mono" id="apiKeyInput" type="text" placeholder="Enter your X-API-Key (e.g. hgl_...)">
+      <button class="ax-btn primary" id="save" type="button"><i class="fa-solid fa-rotate"></i> Update Examples</button>
+    </div>
+  </section>
+
+  <section class="routes" id="routes">
+    <div class="ax-card" style="color:var(--color-text-secondary)">Loading endpoints...</div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const htmlEl = document.documentElement;
+  function applyTheme(t) {
+    const mode = t === 'light' ? 'light' : 'dark';
+    htmlEl.setAttribute('data-theme', mode);
+    localStorage.setItem('ax_theme', mode);
+  }
+  applyTheme(localStorage.getItem('ax_theme') || 'dark');
+  document.getElementById('theme-toggle').addEventListener('click', () => {
+    applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  const keyInput = document.getElementById('apiKeyInput');
+  const savedKey = localStorage.getItem('hg_preview_api_key') || '';
+  if (savedKey) keyInput.value = savedKey;
+
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function buildCurl(r, apiKey) {
+    const base = location.origin;
+    const keyVal = apiKey || 'YOUR_API_KEY';
+    const method = (r.method || 'GET').toUpperCase();
+    const path = r.path || '/';
+    let cmd = `curl -X ${method} "${base}${path}" \\\n  -H "X-API-Key: ${keyVal}"`;
+    if (method !== 'GET' && r.body) {
+      cmd += ` \\\n  -H "Content-Type: application/json" \\\n  -d '${JSON.stringify(r.body, null, 2)}'`;
+    }
+    return cmd;
+  }
+
+  let cachedRoutes = [];
+  function renderRoutes() {
+    const box = document.getElementById('routes');
+    const apiKey = keyInput.value.trim();
+    localStorage.setItem('hg_preview_api_key', apiKey);
+    if (!cachedRoutes.length) {
+      box.innerHTML = '<div class="ax-card" style="color:var(--color-text-secondary)">No API routes returned.</div>';
+      return;
+    }
+    box.innerHTML = cachedRoutes.map((r, i) => {
+      const curl = buildCurl(r, apiKey);
+      const method = (r.method || 'GET').toUpperCase();
+      return `
+        <article class="route-card">
+          <div class="route-head">
+            <div class="route-path">
+              <span class="method ${esc(method)} mono">${esc(method)}</span>
+              <span class="path-txt mono">${esc(r.path || '')}</span>
+            </div>
+            <button class="copy-btn" data-copy-idx="${i}" type="button"><i class="fa-regular fa-copy"></i> Copy cURL</button>
+          </div>
+          <div class="route-desc">${esc(r.description || r.summary || '')}</div>
+          ${r.notes ? `<div class="route-meta">${esc(r.notes)}</div>` : ''}
+          <div class="code-box"><pre class="mono">${esc(curl)}</pre></div>
+        </article>`;
+    }).join('');
+  }
+
+  document.getElementById('routes').addEventListener('click', async e => {
+    const btn = e.target.closest('button[data-copy-idx]');
+    if (!btn) return;
+    const r = cachedRoutes[Number(btn.dataset.copyIdx)];
+    if (!r) return;
+    const txt = buildCurl(r, keyInput.value.trim());
+    try {
+      await navigator.clipboard.writeText(txt);
+      btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied';
+      setTimeout(() => { btn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy cURL'; }, 1400);
+    } catch (_) {}
+  });
+
+  document.getElementById('save').addEventListener('click', renderRoutes);
+  keyInput.addEventListener('keydown', e => { if (e.key === 'Enter') renderRoutes(); });
+
+  fetch('/api/v1/docs')
+    .then(r => r.json())
+    .then(data => {
+      cachedRoutes = Array.isArray(data.routes) ? data.routes : (Array.isArray(data.endpoints) ? data.endpoints : []);
+      renderRoutes();
+    })
+    .catch(() => {
+      document.getElementById('routes').innerHTML = '<div class="ax-card" style="color:var(--color-text-error)">Failed to load /api/v1/docs.</div>';
+    });
+})();
+</script>
+</body>
+</html>
